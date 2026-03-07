@@ -92,11 +92,23 @@ describe("PauseOverlay", () => {
     expect(screen.getByText("Matched")).toBeInTheDocument();
   });
 
-  it("renders with correct aria roles for accessibility", () => {
+  it("has correct accessibility attributes when open", () => {
     render(<PauseOverlay {...defaultProps} />);
 
-    // Check that backdrop is present for screen readers
-    const backdrop = screen.getByTestId("pause-backdrop");
-    expect(backdrop).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(dialog).toHaveAttribute("aria-labelledby", "pause-title");
+
+    const title = screen.getByRole("heading", { name: "Game Paused" });
+    expect(title).toHaveAttribute("id", "pause-title");
+  });
+
+  it("calls onResume when Escape key is pressed", () => {
+    const onResume = vi.fn();
+    render(<PauseOverlay {...defaultProps} onResume={onResume} />);
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onResume).toHaveBeenCalledTimes(1);
   });
 });

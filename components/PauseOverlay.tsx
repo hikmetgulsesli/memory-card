@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Timer, Hand, Puzzle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -22,10 +23,37 @@ export function PauseOverlay({
   moves,
   matched,
 }: PauseOverlayProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onResume();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onResume]);
+
   if (!isOpen) return null;
 
+  const stats = [
+    { icon: Timer, label: "Time", value: time, testId: "pause-time" },
+    { icon: Hand, label: "Moves", value: moves, testId: "pause-moves" },
+    { icon: Puzzle, label: "Matched", value: matched, testId: "pause-matched", isPrimary: true },
+  ];
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pause-title"
+    >
       {/* Backdrop with blur */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
@@ -38,48 +66,33 @@ export function PauseOverlay({
         <div className="rounded-xl border-4 border-[#f56e3d]/20 bg-white p-8 shadow-2xl dark:bg-[#321f18] md:p-12">
           {/* Header */}
           <div className="mb-8 text-center">
-            <h1 className="text-5xl font-black tracking-tight text-[#f56e3d] drop-shadow-sm">
+            <h1
+              id="pause-title"
+              className="text-5xl font-black tracking-tight text-[#f56e3d] drop-shadow-sm"
+            >
               Game Paused
             </h1>
           </div>
 
           {/* Stats */}
           <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {/* Time */}
-            <div className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-[#f56e3d]/20 bg-[#f56e3d]/10 p-4 shadow-sm dark:bg-black/20">
-              <Timer className="h-8 w-8 text-[#f56e3d]" />
-              <p className="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                Time
-              </p>
-              <p className="text-2xl font-bold" data-testid="pause-time">
-                {time}
-              </p>
-            </div>
-
-            {/* Moves */}
-            <div className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-[#f56e3d]/20 bg-[#f56e3d]/10 p-4 shadow-sm dark:bg-black/20">
-              <Hand className="h-8 w-8 text-[#f56e3d]" />
-              <p className="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                Moves
-              </p>
-              <p className="text-2xl font-bold" data-testid="pause-moves">
-                {moves}
-              </p>
-            </div>
-
-            {/* Matched */}
-            <div className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-[#f56e3d]/20 bg-[#f56e3d]/10 p-4 shadow-sm dark:bg-black/20">
-              <Puzzle className="h-8 w-8 text-[#f56e3d]" />
-              <p className="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                Matched
-              </p>
-              <p
-                className="text-2xl font-bold text-[#f56e3d]"
-                data-testid="pause-matched"
+            {stats.map(({ icon: Icon, label, value, testId, isPrimary }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-[#f56e3d]/20 bg-[#f56e3d]/10 p-4 shadow-sm dark:bg-black/20"
               >
-                {matched}
-              </p>
-            </div>
+                <Icon className="h-8 w-8 text-[#f56e3d]" />
+                <p className="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  {label}
+                </p>
+                <p
+                  className={`text-2xl font-bold ${isPrimary ? "text-[#f56e3d]" : ""}`}
+                  data-testid={testId}
+                >
+                  {value}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Actions */}
