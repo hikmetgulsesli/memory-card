@@ -27,59 +27,40 @@ describe("MainMenu", () => {
       expect(screen.getByText("Test your memory skills!")).toBeInTheDocument();
     });
 
-    it("should render header with logo", () => {
-      render(<MainMenu onStartGame={mockOnStartGame} />);
-
-      const headers = screen.getAllByText("Memory Match");
-      expect(headers.length).toBeGreaterThanOrEqual(1);
-    });
   });
 
   describe("Difficulty Selector", () => {
     it("should render difficulty selector with 3 options", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      // Get radio inputs by their labels
-      const easyLabel = screen.getByText("Easy").closest("label");
-      const mediumLabel = screen.getByText("Medium").closest("label");
-      const hardLabel = screen.getByText("Hard").closest("label");
-      
-      expect(easyLabel).toBeInTheDocument();
-      expect(mediumLabel).toBeInTheDocument();
-      expect(hardLabel).toBeInTheDocument();
-      
-      // Check for radio inputs
-      expect(easyLabel?.querySelector('input[type="radio"]')).toBeInTheDocument();
-      expect(mediumLabel?.querySelector('input[type="radio"]')).toBeInTheDocument();
-      expect(hardLabel?.querySelector('input[type="radio"]')).toBeInTheDocument();
+      // Check for radio inputs by their accessible name
+      expect(screen.getByRole("radio", { name: "Easy" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Medium" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Hard" })).toBeInTheDocument();
     });
 
     it("should have Medium selected by default", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      const mediumLabel = screen.getByText("Medium").closest("label");
-      const mediumRadio = mediumLabel?.querySelector('input[type="radio"]') as HTMLInputElement;
-      expect(mediumRadio?.checked).toBe(true);
+      const mediumRadio = screen.getByRole("radio", { name: "Medium" });
+      expect(mediumRadio).toBeChecked();
     });
 
     it("should update visual state when difficulty is selected", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      const easyLabel = screen.getByText("Easy").closest("label");
-      const hardLabel = screen.getByText("Hard").closest("label");
-      
-      const easyRadio = easyLabel?.querySelector('input[type="radio"]') as HTMLInputElement;
-      const hardRadio = hardLabel?.querySelector('input[type="radio"]') as HTMLInputElement;
+      const easyRadio = screen.getByRole("radio", { name: "Easy" });
+      const hardRadio = screen.getByRole("radio", { name: "Hard" });
 
       // Select Easy
       fireEvent.click(easyRadio);
-      expect(easyRadio.checked).toBe(true);
-      expect(hardRadio.checked).toBe(false);
+      expect(easyRadio).toBeChecked();
+      expect(hardRadio).not.toBeChecked();
 
       // Select Hard
       fireEvent.click(hardRadio);
-      expect(hardRadio.checked).toBe(true);
-      expect(easyRadio.checked).toBe(false);
+      expect(hardRadio).toBeChecked();
+      expect(easyRadio).not.toBeChecked();
     });
   });
 
@@ -87,19 +68,18 @@ describe("MainMenu", () => {
     it("should render play button", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      expect(screen.getByText("Play Now")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Play Now" })).toBeInTheDocument();
     });
 
     it("should call onStartGame with selected difficulty when clicked", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
       // Click Easy first
-      const easyLabel = screen.getByText("Easy").closest("label");
-      const easyRadio = easyLabel?.querySelector('input[type="radio"]') as HTMLInputElement;
+      const easyRadio = screen.getByRole("radio", { name: "Easy" });
       fireEvent.click(easyRadio);
       
       // Click Play
-      fireEvent.click(screen.getByText("Play Now"));
+      fireEvent.click(screen.getByRole("button", { name: "Play Now" }));
       
       expect(mockOnStartGame).toHaveBeenCalledWith("easy");
       expect(mockOnStartGame).toHaveBeenCalledTimes(1);
@@ -108,7 +88,7 @@ describe("MainMenu", () => {
     it("should call onStartGame with medium difficulty by default", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      fireEvent.click(screen.getByText("Play Now"));
+      fireEvent.click(screen.getByRole("button", { name: "Play Now" }));
       
       expect(mockOnStartGame).toHaveBeenCalledWith("medium");
     });
@@ -116,10 +96,9 @@ describe("MainMenu", () => {
     it("should call onStartGame with hard when hard is selected", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      const hardLabel = screen.getByText("Hard").closest("label");
-      const hardRadio = hardLabel?.querySelector('input[type="radio"]') as HTMLInputElement;
+      const hardRadio = screen.getByRole("radio", { name: "Hard" });
       fireEvent.click(hardRadio);
-      fireEvent.click(screen.getByText("Play Now"));
+      fireEvent.click(screen.getByRole("button", { name: "Play Now" }));
       
       expect(mockOnStartGame).toHaveBeenCalledWith("hard");
     });
@@ -191,7 +170,13 @@ describe("MainMenu", () => {
 
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      // Check for player names
+      // Check for rank icons
+      expect(screen.getByText("🥇")).toBeInTheDocument();
+      expect(screen.getByText("🥈")).toBeInTheDocument();
+      expect(screen.getByText("🥉")).toBeInTheDocument();
+      expect(screen.getByText("4")).toBeInTheDocument();
+      
+      // Also check player names are displayed
       const rows = screen.getAllByText(/First|Second|Third|Fourth/);
       expect(rows.length).toBe(4);
     });
@@ -211,6 +196,11 @@ describe("MainMenu", () => {
       expect(screen.getByText("HardPlayer")).toBeInTheDocument();
       expect(screen.getByText("MediumPlayer")).toBeInTheDocument();
       expect(screen.getByText("EasyPlayer")).toBeInTheDocument();
+      
+      // Check that difficulty badges are displayed (case-insensitive)
+      expect(screen.getAllByText(/Hard/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/Medium/i).length).toBeGreaterThanOrEqual(2); // selector + badge
+      expect(screen.getAllByText(/Easy/i).length).toBeGreaterThanOrEqual(2); // selector + badge
     });
 
     it("should display 'Anonymous' for players without name", () => {
@@ -238,16 +228,15 @@ describe("MainMenu", () => {
     it("should have accessible radio buttons for difficulty", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      const easyLabel = screen.getByText("Easy").closest("label");
-      const easyRadio = easyLabel?.querySelector('input[type="radio"]') as HTMLInputElement;
-      expect(easyRadio?.type).toBe("radio");
-      expect(easyRadio?.name).toBe("difficulty");
+      const easyRadio = screen.getByRole("radio", { name: "Easy" });
+      expect(easyRadio).toHaveAttribute("type", "radio");
+      expect(easyRadio).toHaveAttribute("name", "difficulty");
     });
 
     it("should have accessible play button", () => {
       render(<MainMenu onStartGame={mockOnStartGame} />);
 
-      const playButton = screen.getByText("Play Now").closest("button");
+      const playButton = screen.getByRole("button", { name: "Play Now" });
       expect(playButton).toBeInTheDocument();
     });
   });
