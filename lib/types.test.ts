@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Difficulty, DIFFICULTY_CONFIG, CARD_EMOJIS } from "./types";
+import { DIFFICULTY_CONFIG, CARD_EMOJIS } from "./types";
 
 describe("Game Types", () => {
   describe("DIFFICULTY_CONFIG", () => {
