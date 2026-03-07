@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 === US-001: Memory Card Game Implementation ===
 COMPLETED: 2026-03-07T16:56:00+03:00
 FILES CHANGED:
@@ -44,3 +45,23 @@ KEY DECISIONS:
 DEPENDENCIES ADDED: none
 =======
 >>>>>>> origin/feature/memory-card-game
+=======
+=== US-009: Card Grid and Game Board Layout ===
+COMPLETED: 2025-03-07T17:30:00+03:00
+FILES_CHANGED:
+  - components/CardGrid.tsx
+  - components/CardGrid.test.tsx
+  - components/GameBoard.tsx
+  - app/game/page.tsx
+  - app/layout.tsx
+  - app/globals.css
+KEY_DECISIONS:
+  - Used CSS 3D transforms for card flip animation
+  - Implemented responsive grid with Tailwind classes (gap-2 sm:gap-3 md:gap-4)
+  - Grid layouts: Easy 4x3 (12 cards), Medium 4x4 (16 cards), Hard 6x4 (24 cards)
+  - Fisher-Yates shuffle algorithm for randomizing card positions
+  - Card state management: face-down, face-up, matched
+  - Plus Jakarta Sans font from Stitch design
+DEPENDENCIES_ADDED: None
+PR_URL: https://github.com/hikmetgulsesli/memory-card/pull/new/4e1021a6-US-009
+>>>>>>> 958f7a8 (feat: US-009 - Card Grid and Game Board Layout)
