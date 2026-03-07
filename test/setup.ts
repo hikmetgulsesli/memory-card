@@ -1,4 +1,4 @@
-import { vi, expect } from "vitest";
+import { vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 
 const createLocalStorageMock = () => {
