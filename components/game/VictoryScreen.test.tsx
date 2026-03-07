@@ -42,63 +42,55 @@ describe("VictoryScreen", () => {
   });
 
   describe("Rendering", () => {
-    it("should render congratulations title", () => {
+    beforeEach(() => {
       render(<VictoryScreen {...defaultProps} />);
+    });
+
+    it("should render congratulations title", () => {
       expect(screen.getByText("CONGRATULATIONS!")).toBeTruthy();
     });
 
     it("should render Memory Game header", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("Memory Game")).toBeTruthy();
     });
 
     it("should render score breakdown section", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("Score Breakdown")).toBeTruthy();
     });
 
     it("should render base score row", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("Base Score")).toBeTruthy();
     });
 
     it("should render combo bonus row", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("Combo Bonus")).toBeTruthy();
     });
 
     it("should render time row", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("Time")).toBeTruthy();
     });
 
     it("should render moves row", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("Moves")).toBeTruthy();
     });
 
     it("should render total score section", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("Total Score")).toBeTruthy();
     });
 
     it("should display the final score", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("950")).toBeTruthy();
     });
 
     it("should render Play Again button", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByRole("button", { name: /Play Again/i })).toBeTruthy();
     });
 
     it("should render Change Difficulty button", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByRole("button", { name: /Change Difficulty/i })).toBeTruthy();
     });
 
     it("should render Return to Main Menu link", () => {
-      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByRole("button", { name: /Return to Main Menu/i })).toBeTruthy();
     });
   });
@@ -131,35 +123,35 @@ describe("VictoryScreen", () => {
 
   describe("New Record Badge", () => {
     it("should show NEW RECORD! badge when score is higher than high score", () => {
-      vi.mocked(scoresModule.getHighScore).mockReturnValue(800);
-      render(<VictoryScreen {...defaultProps} score={950} />);
+      render(<VictoryScreen {...defaultProps} />);
       expect(screen.getByText("NEW RECORD!")).toBeTruthy();
     });
 
     it("should not show NEW RECORD! badge when score is not higher", () => {
       vi.mocked(scoresModule.getHighScore).mockReturnValue(1000);
-      render(<VictoryScreen {...defaultProps} score={950} />);
+      render(<VictoryScreen {...defaultProps} />);
       expect(screen.queryByText("NEW RECORD!")).toBeNull();
     });
   });
 
   describe("Button Interactions", () => {
-    it("should call onPlayAgain when Play Again button is clicked", () => {
+    beforeEach(() => {
       render(<VictoryScreen {...defaultProps} />);
+    });
+
+    it("should call onPlayAgain when Play Again button is clicked", () => {
       const playAgainButton = screen.getByRole("button", { name: /Play Again/i });
       fireEvent.click(playAgainButton);
       expect(mockOnPlayAgain).toHaveBeenCalledTimes(1);
     });
 
     it("should call onChangeDifficulty when Change Difficulty button is clicked", () => {
-      render(<VictoryScreen {...defaultProps} />);
       const changeDiffButton = screen.getByRole("button", { name: /Change Difficulty/i });
       fireEvent.click(changeDiffButton);
       expect(mockOnChangeDifficulty).toHaveBeenCalledTimes(1);
     });
 
     it("should call onMainMenu when Return to Main Menu is clicked", () => {
-      render(<VictoryScreen {...defaultProps} />);
       const mainMenuButton = screen.getByRole("button", { name: /Return to Main Menu/i });
       fireEvent.click(mainMenuButton);
       expect(mockOnMainMenu).toHaveBeenCalledTimes(1);
@@ -187,6 +179,9 @@ describe("VictoryScreen", () => {
   });
 
   describe("Score Display", () => {
+    const COMBO_MULTIPLIER = 50;
+    const BASE_SCORE = 1000;
+
     it("should format time correctly", () => {
       render(<VictoryScreen {...defaultProps} timeElapsed={125} />);
       // 125 seconds = 2:05
@@ -194,14 +189,15 @@ describe("VictoryScreen", () => {
     });
 
     it("should display combo bonus correctly", () => {
-      render(<VictoryScreen {...defaultProps} combo={6} />);
-      // combo bonus = 6 * 50 = 300
-      expect(screen.getByText("+300")).toBeTruthy();
+      const combo = 6;
+      render(<VictoryScreen {...defaultProps} combo={combo} />);
+      // combo bonus = combo * COMBO_MULTIPLIER
+      expect(screen.getByText(`+${combo * COMBO_MULTIPLIER}`)).toBeTruthy();
     });
 
     it("should display base score", () => {
       render(<VictoryScreen {...defaultProps} />);
-      expect(screen.getByText("1000")).toBeTruthy();
+      expect(screen.getByText(BASE_SCORE.toString())).toBeTruthy();
     });
   });
 
