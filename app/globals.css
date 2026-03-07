@@ -70,6 +70,20 @@
   transform: rotateY(180deg);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .card-flip-container.flipped .card-flip-inner {
+    transform: none;
+  }
+
+  .card-flip-container.flipped .card-flip-front {
+    display: none;
+  }
+
+  .card-flip-container:not(.flipped) .card-flip-back {
+    display: none;
+  }
+}
+
 .card-flip-front,
 .card-flip-back {
   position: absolute;
