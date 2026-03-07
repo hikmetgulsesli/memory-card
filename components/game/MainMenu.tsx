@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Difficulty, Score } from "@/lib/types";
+import { useState } from "react";
+import { Difficulty } from "@/lib/types";
 import { getTopScores } from "@/lib/scores";
 import { Brain, Trophy, PlayCircle, User } from "lucide-react";
 
@@ -35,7 +35,7 @@ function getDifficultyColor(difficulty: Difficulty): string {
 
 export function MainMenu({ onStartGame }: MainMenuProps) {
   const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty>("medium");
-  const scores = useMemo<Score[]>(() => getTopScores(), []);
+  const scores = getTopScores();
 
   return (
     <div className="min-h-screen bg-background dark:bg-background-dark flex flex-col">

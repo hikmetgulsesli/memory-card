@@ -31,10 +31,10 @@ export function Card({ card, onClick, size = "medium" }: CardProps) {
         
         {/* Back - Revealed state */}
         <div
-          className={`card-flip-back w-full h-full rounded-xl shadow-sm border-2 flex items-center justify-center ${
+          className={`card-flip-back w-full h-full rounded-xl shadow-sm border-2 flex items-center justify-center bg-white dark:bg-slate-800 ${
             card.isMatched
-              ? "border-primary ring-4 ring-primary/20 bg-white dark:bg-slate-800"
-              : "border-primary/10 bg-white dark:bg-slate-800"
+              ? "border-primary ring-4 ring-primary/20"
+              : "border-primary/10"
           }`}
         >
           <span className={sizeClasses[size]}>{card.emoji}</span>
