@@ -1,7 +1,7 @@
 "use client";
 
-import { Card } from "./Card";
-import { GameState, Difficulty } from "@/lib/types";
+import { CardGrid } from "./CardGrid";
+import { GameState } from "@/lib/types";
 import { Pause, Target, Zap } from "lucide-react";
 
 interface GameBoardProps {
@@ -11,31 +11,7 @@ interface GameBoardProps {
   formatTime: (seconds: number) => string;
 }
 
-function getGridClass(difficulty: Difficulty): string {
-  switch (difficulty) {
-    case "easy":
-      return "card-grid-4x3";
-    case "medium":
-      return "card-grid-4x4";
-    case "hard":
-      return "card-grid-6x4";
-  }
-}
-
-function getCardSize(difficulty: Difficulty): "small" | "medium" | "large" {
-  switch (difficulty) {
-    case "easy":
-      return "large";
-    case "medium":
-      return "medium";
-    case "hard":
-      return "small";
-  }
-}
-
 export function GameBoard({ gameState, onPause, onFlipCard, formatTime }: GameBoardProps) {
-  const gridClass = getGridClass(gameState.difficulty);
-  const cardSize = getCardSize(gameState.difficulty);
 
   return (
     <div className="min-h-screen bg-background dark:bg-background-dark flex flex-col">
@@ -75,16 +51,11 @@ export function GameBoard({ gameState, onPause, onFlipCard, formatTime }: GameBo
       {/* Game Area */}
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-6">
         <div className="w-full max-w-2xl mx-auto aspect-square p-4 bg-primary/5 rounded-2xl border border-primary/10 shadow-sm">
-          <div className={`${gridClass} h-full w-full`}>
-            {gameState.cards.map((card, index) => (
-              <Card
-                key={card.id}
-                card={card}
-                onClick={() => onFlipCard(index)}
-                size={cardSize}
-              />
-            ))}
-          </div>
+          <CardGrid
+            cards={gameState.cards}
+            difficulty={gameState.difficulty}
+            onFlipCard={onFlipCard}
+          />
         </div>
       </main>
 
