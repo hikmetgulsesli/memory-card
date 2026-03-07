@@ -1,11 +1,11 @@
 import { Pause } from "lucide-react";
+import { formatTime } from "@/utils/time";
 
 interface GameBoardHeaderProps {
   timeElapsed: number;
   score: number;
   combo: number;
   onPause: () => void;
-  formatTime: (seconds: number) => string;
 }
 
 /**
@@ -23,7 +23,6 @@ export function GameBoardHeader({
   score,
   combo,
   onPause,
-  formatTime,
 }: GameBoardHeaderProps) {
   return (
     <header
