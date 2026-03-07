@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory Match Main Menu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e11d48",
+                        "accent": "#7c3aed",
+                        "background-light": "#fefce8",
+                        "background-dark": "#211115",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d171d",
+                        "text-main": "#1e1b4b",
+                        "text-muted": "#4c1d95"
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-primary/10 dark:border-primary/20 bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md px-10 py-4 sticky top-0 z-10">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+<h2 class="text-text-main dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">Memory Match</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-8">
+<a class="text-text-main dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">How to Play</a>
+<a class="text-text-main dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Leaderboard</a>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-6 bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold leading-normal tracking-wide shadow-sm hover:shadow-md">
+<span class="truncate">Sign In</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-12 px-6">
+<div class="layout-content-container flex flex-col w-full max-w-4xl gap-8">
+<div class="flex flex-col items-center text-center gap-4 bg-surface-light dark:bg-surface-dark p-10 rounded-2xl shadow-sm border border-primary/5">
+<span class="material-symbols-outlined text-6xl text-primary mb-2">neurology</span>
+<h1 class="text-text-main dark:text-slate-100 text-5xl font-black leading-tight tracking-tight">Memory Match</h1>
+<p class="text-text-muted dark:text-slate-300 text-lg font-medium">Test your memory skills!</p>
+<div class="w-full max-w-md mt-6">
+<div class="flex h-12 flex-1 items-center justify-center rounded-xl bg-background-light dark:bg-background-dark p-1 shadow-inner border border-primary/10">
+<label class="flex cursor-pointer h-full grow items-center justify-center rounded-lg px-4 has-[:checked]:bg-surface-light dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-primary text-text-muted dark:text-slate-400 text-sm font-bold transition-all">
+<span class="truncate">Easy</span>
+<input class="invisible w-0" name="difficulty" type="radio" value="Easy"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center rounded-lg px-4 has-[:checked]:bg-surface-light dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-primary text-text-muted dark:text-slate-400 text-sm font-bold transition-all">
+<span class="truncate">Medium</span>
+<input checked="" class="invisible w-0" name="difficulty" type="radio" value="Medium"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center rounded-lg px-4 has-[:checked]:bg-surface-light dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-primary text-text-muted dark:text-slate-400 text-sm font-bold transition-all">
+<span class="truncate">Hard</span>
+<input class="invisible w-0" name="difficulty" type="radio" value="Hard"/>
+</label>
+</div>
+</div>
+<button class="mt-8 flex w-full max-w-xs cursor-pointer items-center justify-center rounded-2xl h-16 px-8 bg-primary hover:bg-primary/90 transition-all text-white gap-3 text-xl font-bold shadow-lg shadow-primary/30 hover:shadow-xl hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl">play_circle</span>
+<span class="truncate">Play Now</span>
+</button>
+</div>
+<div class="flex flex-col gap-6 bg-surface-light dark:bg-surface-dark p-8 rounded-2xl shadow-sm border border-primary/5">
+<div class="flex items-center justify-between">
+<h2 class="text-text-main dark:text-slate-100 text-2xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">emoji_events</span>
+                                Top Scores
+                            </h2>
+<button class="text-sm font-medium text-primary hover:underline">View All</button>
+</div>
+<div class="overflow-hidden rounded-xl border border-primary/10">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-light dark:bg-background-dark border-b border-primary/10 text-sm font-bold text-text-muted dark:text-slate-400">
+<th class="py-4 px-6 w-16 text-center">Rank</th>
+<th class="py-4 px-6">Player</th>
+<th class="py-4 px-6">Time</th>
+<th class="py-4 px-6 text-right">Difficulty</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<tr class="hover:bg-background-light/50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="py-4 px-6 text-center"><span class="material-symbols-outlined text-[#fbbf24] text-3xl">workspace_premium</span></td>
+<td class="py-4 px-6 font-bold text-text-main dark:text-slate-200 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent font-bold text-xs">A</div>
+                                            AlexM
+                                        </td>
+<td class="py-4 px-6 font-mono font-medium text-slate-600 dark:text-slate-300">00:45</td>
+<td class="py-4 px-6 text-right"><span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">Hard</span></td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="py-4 px-6 text-center"><span class="material-symbols-outlined text-[#94a3b8] text-3xl">workspace_premium</span></td>
+<td class="py-4 px-6 font-bold text-text-main dark:text-slate-200 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">S</div>
+                                            SarahW
+                                        </td>
+<td class="py-4 px-6 font-mono font-medium text-slate-600 dark:text-slate-300">00:52</td>
+<td class="py-4 px-6 text-right"><span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">Hard</span></td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="py-4 px-6 text-center"><span class="material-symbols-outlined text-[#b45309] text-3xl">workspace_premium</span></td>
+<td class="py-4 px-6 font-bold text-text-main dark:text-slate-200 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-xs">J</div>
+                                            JohnD
+                                        </td>
+<td class="py-4 px-6 font-mono font-medium text-slate-600 dark:text-slate-300">01:05</td>
+<td class="py-4 px-6 text-right"><span class="inline-flex items-center rounded-full bg-orange-100 dark:bg-orange-900/30 px-2.5 py-0.5 text-xs font-bold text-orange-600 dark:text-orange-400">Medium</span></td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="py-4 px-6 text-center font-bold text-slate-400">4</td>
+<td class="py-4 px-6 font-medium text-text-main dark:text-slate-200 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400 font-bold text-xs">E</div>
+                                            EmilyR
+                                        </td>
+<td class="py-4 px-6 font-mono font-medium text-slate-600 dark:text-slate-300">01:12</td>
+<td class="py-4 px-6 text-right"><span class="inline-flex items-center rounded-full bg-orange-100 dark:bg-orange-900/30 px-2.5 py-0.5 text-xs font-bold text-orange-600 dark:text-orange-400">Medium</span></td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="py-4 px-6 text-center font-bold text-slate-400">5</td>
+<td class="py-4 px-6 font-medium text-text-main dark:text-slate-200 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400 font-bold text-xs">M</div>
+                                            MikeT
+                                        </td>
+<td class="py-4 px-6 font-mono font-medium text-slate-600 dark:text-slate-300">00:30</td>
+<td class="py-4 px-6 text-right"><span class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-0.5 text-xs font-bold text-green-600 dark:text-green-400">Easy</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

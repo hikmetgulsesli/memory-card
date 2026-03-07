@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory Game Board 6x4 Grid</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f56e3d",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221510",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 dark:border-primary/10 px-10 py-4 bg-background-light dark:bg-background-dark sticky top-0 z-10 shadow-sm">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">extension</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">Memory Match</h2>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-center">
+<span class="text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mb-1">Time</span>
+<div class="flex items-center justify-center rounded-lg px-4 py-2 bg-primary/10 dark:bg-primary/5 border border-primary/20">
+<span class="material-symbols-outlined text-primary mr-2 text-lg">timer</span>
+<p class="text-lg font-bold leading-tight tracking-widest text-primary">02:34</p>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mb-1">Moves</span>
+<div class="flex items-center justify-center rounded-lg px-4 py-2 bg-primary/10 dark:bg-primary/5 border border-primary/20">
+<span class="material-symbols-outlined text-primary mr-2 text-lg">swap_horiz</span>
+<p class="text-lg font-bold leading-tight text-primary">12</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 w-48 hidden md:flex">
+<div class="flex justify-between items-center">
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Progress</p>
+<p class="text-xs font-bold text-primary">25%</p>
+</div>
+<div class="rounded-full bg-primary/20 h-2 overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+<button class="flex items-center justify-center rounded-full size-12 bg-primary/10 hover:bg-primary/20 text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark">
+<span class="material-symbols-outlined text-2xl">pause</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div class="w-full max-w-5xl">
+<div class="grid grid-cols-6 gap-4 sm:gap-6 auto-rows-fr aspect-[3/2] w-full">
+<!-- Card 1 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 2 (Face up - matched) -->
+<div class="relative w-full h-full rounded-xl bg-green-100 dark:bg-green-900/30 border-2 border-green-400 dark:border-green-600 shadow-[0_0_15px_rgba(74,222,128,0.5)] flex items-center justify-center">
+<span aria-label="Rocket" class="text-5xl" role="img">🚀</span>
+</div>
+<!-- Card 3 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 4 (Face up - matched) -->
+<div class="relative w-full h-full rounded-xl bg-green-100 dark:bg-green-900/30 border-2 border-green-400 dark:border-green-600 shadow-[0_0_15px_rgba(74,222,128,0.5)] flex items-center justify-center">
+<span aria-label="Rocket" class="text-5xl" role="img">🚀</span>
+</div>
+<!-- Card 5 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 6 (Face up) -->
+<div class="relative w-full h-full rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center">
+<span aria-label="Alien" class="text-5xl" role="img">👽</span>
+</div>
+<!-- Card 7 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 8 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 9 (Face up) -->
+<div class="relative w-full h-full rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center">
+<span aria-label="Star" class="text-5xl" role="img">⭐</span>
+</div>
+<!-- Card 10 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 11 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 12 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 13 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 14 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 15 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 16 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 17 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 18 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 19 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 20 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 21 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 22 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 23 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+<!-- Card 24 (Face down) -->
+<div class="relative w-full h-full cursor-pointer group perspective-1000">
+<div class="w-full h-full rounded-xl bg-primary/20 dark:bg-primary/10 border-2 border-primary/30 dark:border-primary/20 shadow-sm flex items-center justify-center transition-transform hover:-translate-y-1">
+<span class="material-symbols-outlined text-primary/50 text-4xl">help_center</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
