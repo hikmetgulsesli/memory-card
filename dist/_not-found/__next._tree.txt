@@ -1,2 +1,7 @@
+<<<<<<< HEAD
+:HL["/_next/static/chunks/c2055d5eebde1bca.css","style"]
+0:{"buildId":"M-ZcfTPjGd-BB4Jps7EZb","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"/_not-found","paramType":null,"paramKey":"/_not-found","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+=======
 :HL["/_next/static/chunks/4bae2d13e55c4c50.css","style"]
 0:{"buildId":"5Rs-GRllw2U1b0B0kPdtT","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"/_not-found","paramType":null,"paramKey":"/_not-found","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+>>>>>>> origin/feature/memory-card-game

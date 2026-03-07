@@ -11,7 +11,7 @@ export interface AudioState {
 }
 
 export interface UseAudioReturn extends AudioState {
-  initialize: () => void;
+  initialize: () => AudioContext | null;
   play: (event: AudioEvent) => void;
   toggleMute: () => void;
   setVolume: (volume: number) => void;
@@ -20,10 +20,9 @@ export interface UseAudioReturn extends AudioState {
 // Sound synthesis using Web Audio API
 const createSound = (
   ctx: AudioContext,
-  masterGain: GainNode,
-  event: AudioEvent
+  event: AudioEvent,
+  masterGain: GainNode
 ): void => {
-
   switch (event) {
     case "flip": {
       // Short, high-pitched click sound
@@ -134,26 +133,31 @@ export function useAudio(): UseAudioReturn {
   const [volume, setVolumeState] = useState(100);
 
   // Initialize audio context on first user interaction
-  const initialize = useCallback(() => {
-    if (audioContextRef.current) return;
+  const initialize = useCallback((): AudioContext | null => {
+    if (audioContextRef.current) return audioContextRef.current;
 
     try {
       const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (AudioContextClass) {
         const ctx = new AudioContextClass();
         audioContextRef.current = ctx;
-        // Create master gain node once for all audio output
-        const masterGain = ctx.createGain();
-        masterGain.gain.value = volume / 100;
-        masterGain.connect(ctx.destination);
-        masterGainRef.current = masterGain;
+        
+        // Create master gain node once
+        masterGainRef.current = ctx.createGain();
+        masterGainRef.current.connect(ctx.destination);
+        
         setIsInitialized(true);
+        return ctx;
+      } else {
+        console.warn("Audio initialization failed:", new Error("Web Audio API not supported"));
+        return null;
       }
     } catch (error) {
       // Graceful fallback - audio will be disabled
       console.warn("Audio initialization failed:", error);
+      return null;
     }
-  }, [volume]);
+  }, []);
 
   // Resume context if it was suspended (browser policy)
   useEffect(() => {
@@ -163,7 +167,16 @@ export function useAudio(): UseAudioReturn {
         // Ignore resume errors
       });
     }
-  }, []);
+  }, [isInitialized]);
+
+  // Update master gain when volume or mute changes
+  useEffect(() => {
+    const masterGain = masterGainRef.current;
+    if (masterGain) {
+      const effectiveVolume = isMuted ? 0 : volume / 100;
+      masterGain.gain.setValueAtTime(effectiveVolume, audioContextRef.current?.currentTime || 0);
+    }
+  }, [volume, isMuted]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -182,19 +195,17 @@ export function useAudio(): UseAudioReturn {
       if (isMuted) return;
 
       let ctx = audioContextRef.current;
-      let masterGain = masterGainRef.current;
-      if (!ctx || !masterGain) {
+      if (!ctx) {
         // Try to initialize on first play if not already done
-        initialize();
-        ctx = audioContextRef.current;
-        masterGain = masterGainRef.current;
-        if (!ctx || !masterGain) {
-          return; // Initialization failed
-        }
+        ctx = initialize();
+      }
+
+      if (!ctx || !masterGainRef.current) {
+        return;
       }
 
       try {
-        createSound(ctx, masterGain, event);
+        createSound(ctx, event, masterGainRef.current);
       } catch (error) {
         // Graceful fallback if audio fails
         console.warn("Audio playback failed:", error);
@@ -208,12 +219,7 @@ export function useAudio(): UseAudioReturn {
   }, []);
 
   const setVolume = useCallback((newVolume: number) => {
-    const clampedVolume = Math.max(0, Math.min(100, newVolume));
-    setVolumeState(clampedVolume);
-    // Update master gain node if it exists
-    if (masterGainRef.current) {
-      masterGainRef.current.gain.value = clampedVolume / 100;
-    }
+    setVolumeState(Math.max(0, Math.min(100, newVolume)));
   }, []);
 
   return {

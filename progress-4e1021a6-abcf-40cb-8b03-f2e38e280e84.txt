@@ -27,3 +27,20 @@ DEPENDENCIES ADDED:
   - vitest (dev)
   - @vitejs/plugin-react (dev)
   - jsdom (dev)
+<<<<<<< HEAD
+
+=== US-002: Core Types, Constants, and Game Configuration ===
+COMPLETED: 2026-03-07T16:59:00+03:00
+FILES CHANGED:
+  - lib/types.ts - Core TypeScript interfaces and constants
+  - lib/types.test.ts - Comprehensive unit tests (19 tests)
+KEY DECISIONS:
+  - Created comprehensive GAME_CONFIG with nested difficulty, timing, scoring sections
+  - HighScore interface includes id, playerName, time, moves, score, difficulty, date
+  - Fisher-Yates shuffle implemented as pure function with immutability guarantee
+  - CARD_EMOJIS expanded to 18 unique emojis to support hard mode (12 pairs)
+  - Added generateId() utility for HighScore ID generation
+  - All configuration centralized in GAME_CONFIG for easy tuning
+DEPENDENCIES ADDED: none
+=======
+>>>>>>> origin/feature/memory-card-game
