@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { CardGrid } from "./CardGrid";
 import type { Card } from "@/lib/types";
@@ -14,6 +14,10 @@ vi.mock("./Card", () => ({
 
 describe("CardGrid", () => {
   const mockOnFlipCard = vi.fn();
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   const createCards = (count: number): Card[] => {
     return Array.from({ length: count }, (_, i) => ({

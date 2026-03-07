@@ -9,31 +9,14 @@ interface CardGridProps {
   onFlipCard: (index: number) => void;
 }
 
-function getGridClass(difficulty: Difficulty): string {
-  switch (difficulty) {
-    case "easy":
-      return "card-grid-4x3";
-    case "medium":
-      return "card-grid-4x4";
-    case "hard":
-      return "card-grid-6x4";
-  }
-}
-
-function getCardSize(difficulty: Difficulty): "small" | "medium" | "large" {
-  switch (difficulty) {
-    case "easy":
-      return "large";
-    case "medium":
-      return "medium";
-    case "hard":
-      return "small";
-  }
-}
+const difficultyConfig = {
+  easy: { gridClass: "card-grid-4x3", cardSize: "large" as const },
+  medium: { gridClass: "card-grid-4x4", cardSize: "medium" as const },
+  hard: { gridClass: "card-grid-6x4", cardSize: "small" as const },
+};
 
 export function CardGrid({ cards, difficulty, onFlipCard }: CardGridProps) {
-  const gridClass = getGridClass(difficulty);
-  const cardSize = getCardSize(difficulty);
+  const { gridClass, cardSize } = difficultyConfig[difficulty];
 
   return (
     <div className={`${gridClass} h-full w-full`} data-testid="card-grid">
