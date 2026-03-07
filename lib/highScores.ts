@@ -87,17 +87,17 @@ export function addHighScore(score: Omit<HighScore, "score">): HighScore {
     score: calculatedScore,
   };
 
-  const difficultyScores = scores[score.difficulty];
-  difficultyScores.push(newScore);
+  const currentScores = scores[score.difficulty] || [];
+  const updatedScores = [...currentScores, newScore]
+    .sort((a, b) => {
+      if (b.score !== a.score) {
+        return b.score - a.score;
+      }
+      return a.time - b.time;
+    })
+    .slice(0, 10);
 
-  difficultyScores.sort((a, b) => {
-    if (b.score !== a.score) {
-      return b.score - a.score;
-    }
-    return a.time - b.time;
-  });
-
-  scores[score.difficulty] = difficultyScores.slice(0, 10);
+  scores[score.difficulty] = updatedScores;
 
   saveHighScores(scores);
   return newScore;
@@ -152,7 +152,6 @@ export function updateSetting<K extends keyof GameSettings>(
   key: K,
   value: GameSettings[K]
 ): void {
-  const settings = getSettings();
-  settings[key] = value;
-  saveSettings(settings);
+  const currentSettings = getSettings();
+  saveSettings({ ...currentSettings, [key]: value });
 }

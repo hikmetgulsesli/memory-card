@@ -52,9 +52,9 @@ export function useLocalStorage<T>(
         } catch (error) {
           console.warn(`Error setting localStorage key "${key}":`, error);
         }
+        // Dispatch storage event to notify other subscribers
+        window.dispatchEvent(new StorageEvent("storage", { key }));
       }
-      // Dispatch storage event to notify other subscribers
-      window.dispatchEvent(new StorageEvent("storage", { key }));
     },
     [key, storedValue]
   );
