@@ -1,0 +1,67 @@
+<<<<<<< HEAD
+=== US-001: Memory Card Game Implementation ===
+COMPLETED: 2026-03-07T16:56:00+03:00
+FILES CHANGED:
+  - app/layout.tsx - SORA and NUNITO_SANS fonts
+  - app/globals.css - Design tokens, card flip animations, confetti
+  - app/page.tsx - Main game component
+  - lib/types.ts - Game types, Difficulty, Card, GameState, Score
+  - lib/game.ts - useGame hook with game logic
+  - lib/scores.ts - LocalStorage score persistence
+  - components/game/MainMenu.tsx - Main menu with difficulty selector
+  - components/game/GameBoard.tsx - Game board with card grid
+  - components/game/PauseOverlay.tsx - Pause modal with stats
+  - components/game/VictoryScreen.tsx - Victory with confetti
+  - components/game/Card.tsx - 3D flip card component
+  - components/game/index.ts - Component exports
+  - lib/types.test.ts - Unit tests for types
+  - lib/game.test.ts - Unit tests for game logic
+  - vitest.config.ts - Vitest configuration
+  - package.json - Added test script and vitest deps
+KEY DECISIONS:
+  - Used CSS 3D transforms for card flip animations
+  - Web Audio API for synthesized game sounds (no external assets)
+  - Fisher-Yates shuffle for fair card distribution
+  - localStorage for persistent scoreboard
+  - Pre-defined confetti configuration to avoid Math.random() in render
+DEPENDENCIES ADDED:
+  - vitest (dev)
+  - @vitejs/plugin-react (dev)
+  - jsdom (dev)
+<<<<<<< HEAD
+
+=== US-002: Core Types, Constants, and Game Configuration ===
+COMPLETED: 2026-03-07T16:59:00+03:00
+FILES CHANGED:
+  - lib/types.ts - Core TypeScript interfaces and constants
+  - lib/types.test.ts - Comprehensive unit tests (19 tests)
+KEY DECISIONS:
+  - Created comprehensive GAME_CONFIG with nested difficulty, timing, scoring sections
+  - HighScore interface includes id, playerName, time, moves, score, difficulty, date
+  - Fisher-Yates shuffle implemented as pure function with immutability guarantee
+  - CARD_EMOJIS expanded to 18 unique emojis to support hard mode (12 pairs)
+  - Added generateId() utility for HighScore ID generation
+  - All configuration centralized in GAME_CONFIG for easy tuning
+DEPENDENCIES ADDED: none
+=======
+>>>>>>> origin/feature/memory-card-game
+=======
+=== US-009: Card Grid and Game Board Layout ===
+COMPLETED: 2025-03-07T17:30:00+03:00
+FILES_CHANGED:
+  - components/CardGrid.tsx
+  - components/CardGrid.test.tsx
+  - components/GameBoard.tsx
+  - app/game/page.tsx
+  - app/layout.tsx
+  - app/globals.css
+KEY_DECISIONS:
+  - Used CSS 3D transforms for card flip animation
+  - Implemented responsive grid with Tailwind classes (gap-2 sm:gap-3 md:gap-4)
+  - Grid layouts: Easy 4x3 (12 cards), Medium 4x4 (16 cards), Hard 6x4 (24 cards)
+  - Fisher-Yates shuffle algorithm for randomizing card positions
+  - Card state management: face-down, face-up, matched
+  - Plus Jakarta Sans font from Stitch design
+DEPENDENCIES_ADDED: None
+PR_URL: https://github.com/hikmetgulsesli/memory-card/pull/new/4e1021a6-US-009
+>>>>>>> 958f7a8 (feat: US-009 - Card Grid and Game Board Layout)

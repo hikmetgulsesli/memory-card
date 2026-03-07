@@ -1,7 +1,31 @@
 STATUS: done
+<<<<<<< HEAD
+<<<<<<< HEAD
+STORY_BRANCH: 4e1021a6-US-002
+PR_URL: https://github.com/hikmetgulsesli/memory-card/pull/2
+CHANGES: Created lib/types.ts with Card, GameState, HighScore interfaces; GAME_CONFIG with difficulties (Easy 4x3, Medium 4x4, Hard 6x4), timing, and scoring constants; CARD_EMOJIS with 18 emojis; shuffle() implementing Fisher-Yates algorithm; generateId() utility. Created lib/types.test.ts with 19 comprehensive tests covering all types, constants, and utilities.
+TESTS: 19 tests covering GAME_CONFIG structure, CARD_EMOJIS validation (18 unique emojis), shuffle() algorithm (immutability, element preservation, randomness), generateId() uniqueness, and TypeScript interface validation. All tests pass.
+=======
 BUILD_CMD: npm run build
 TEST_CMD: npm test
 LINT_CMD: npm run lint
 CI_NOTES: Next.js 16.1.6 project initialized with shadcn/ui, Tailwind CSS v4, TypeScript. All builds passing. No test script configured yet (needs setup). ESLint configured with eslint-config-next.
 BASELINE: build-passing
 EXISTING_CODE: false
+>>>>>>> origin/feature/memory-card-game
+=======
+STORY_BRANCH: 4e1021a6-US-007
+PR_URL: https://github.com/hikmetgulsesli/memory-card/pull/7
+CHANGES: Added comprehensive MainMenu component test suite with 19 tests. Set up jest-dom matchers for vitest with test/setup.ts and updated vitest.config.ts. Tests cover all acceptance criteria: rendering, difficulty selector, play button callbacks, leaderboard display with scores, accessibility features.
+TESTS: MainMenu tests - 19 passing. Total project tests - 30 passing across 3 test files. Build successful, lint clean.
+ACCEPTANCE_CRITERIA:
+- ✅ Game title and subtitle displayed
+- ✅ Difficulty selector with 3 options (Easy, Medium, Hard)
+- ✅ Visual state updates on selection
+- ✅ Play button navigates with selected difficulty
+- ✅ Leaderboard table with top 5 scores
+- ✅ Rank medal icons, Name, Score, Difficulty badges
+- ✅ Responsive layout
+- ✅ Typecheck passes
+- ✅ Main Menu tests pass (19 tests)
+>>>>>>> 958f7a8 (feat: US-009 - Card Grid and Game Board Layout)
