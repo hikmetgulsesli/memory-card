@@ -1,0 +1,7 @@
+STATUS: done
+BUILD_CMD: npm run build
+TEST_CMD: npm test
+LINT_CMD: npm run lint
+CI_NOTES: Next.js 16.1.6 project initialized with shadcn/ui, Tailwind CSS v4, TypeScript. All builds passing. No test script configured yet (needs setup). ESLint configured with eslint-config-next.
+BASELINE: build-passing
+EXISTING_CODE: false
