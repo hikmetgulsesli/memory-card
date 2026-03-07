@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Sora, Nunito_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-display",
   subsets: ["latin"],
   weight: ["400", "500", "700", "800"],
-});
-
-const nunitoSans = Nunito_Sans({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -27,7 +21,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${sora.variable} ${nunitoSans.variable} font-sans antialiased`}
+        className={`${plusJakartaSans.variable} font-sans antialiased`}
+        style={{ fontFamily: "var(--font-display), sans-serif" }}
       >
         {children}
       </body>
